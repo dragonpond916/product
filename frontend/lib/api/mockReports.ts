@@ -28,6 +28,24 @@ const reportTitles = [
 const creditReports = createMockCreditReports();
 const viewHistories = createMockViewHistories(creditReports);
 
+export async function fetchCreditReports(condition: ReportSearchCondition) {
+  await waitForMockApi();
+
+  return searchCreditReports(condition);
+}
+
+export async function fetchCreditReportDetail(reportId: string) {
+  await waitForMockApi();
+
+  return getCreditReportDetail(reportId);
+}
+
+export async function fetchReportViewHistories(condition: HistorySearchCondition) {
+  await waitForMockApi();
+
+  return searchReportViewHistories(condition);
+}
+
 export function searchCreditReports(condition: ReportSearchCondition) {
   const filteredReports = filterCreditReports(condition);
   const sortedReports = sortCreditReports(filteredReports, condition.sort);
@@ -226,4 +244,10 @@ function createRiskComment(grade: CreditGrade) {
   }
 
   return "주의 위험군";
+}
+
+function waitForMockApi() {
+  return new Promise((resolve) => {
+    window.setTimeout(resolve, 180);
+  });
 }
