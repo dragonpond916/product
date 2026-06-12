@@ -1,3 +1,15 @@
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'org.flywaydb:flyway-core:11.7.2'
+        classpath 'com.h2database:h2:2.3.232'
+    }
+}
+
+import org.flywaydb.core.Flyway
+
 dependencies {
     api project(':core')
     implementation project(':domain')
@@ -11,4 +23,95 @@ dependencies {
     annotationProcessor "com.querydsl:querydsl-apt:${querydslVersion}:jakarta"
     annotationProcessor 'jakarta.annotation:jakarta.annotation-api'
     annotationProcessor 'jakarta.persistence:jakarta.persistence-api'
+}
+
+sourceSets {
+    main {
+        resources {
+            srcDir projectDir
+            include 'flyway/**'
+        }
+    }
+}
+
+def flywayMigrationLocations = ["filesystem:${projectDir}/flyway/migration"]
+def flywaySeedLocations = ["filesystem:${projectDir}/flyway/seed"]
+def flywayAllLocations = flywayMigrationLocations + flywaySeedLocations
+
+def defaultFlywayUrl = {
+    def databasePath = layout.buildDirectory.dir('flyway/product').get().asFile.absolutePath
+    "jdbc:h2:file:${databasePath};MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=1"
+}
+
+def createFlyway = { List<String> locations ->
+    Flyway.configure()
+        .dataSource(
+            providers.gradleProperty('flywayUrl').orElse(defaultFlywayUrl()).get(),
+            providers.gradleProperty('flywayUser').orElse('sa').get(),
+            providers.gradleProperty('flywayPassword').orElse('').get()
+        )
+        .locations(*locations)
+        .cleanDisabled(false)
+        .load()
+}
+
+tasks.register('flywayMigrate') {
+    group = 'flyway'
+    description = 'Run DDL migrations in database-jpa/flyway/migration. Override DB with -PflywayUrl, -PflywayUser, -PflywayPassword.'
+
+    doLast {
+        def result = createFlyway(flywayMigrationLocations).migrate()
+        logger.lifecycle("Flyway migrate completed. Executed migrations: ${result.migrationsExecuted}")
+    }
+}
+
+tasks.register('flywaySeed') {
+    group = 'flyway'
+    description = 'Run migration and seed SQL in database-jpa/flyway/migration and database-jpa/flyway/seed.'
+
+    doLast {
+        def result = createFlyway(flywayAllLocations).migrate()
+        logger.lifecycle("Flyway seed completed. Executed migrations: ${result.migrationsExecuted}")
+    }
+}
+
+tasks.register('flywayClean') {
+    group = 'flyway'
+    description = 'Clean the configured Flyway database. Default target is database-jpa/build/flyway/product.'
+
+    doLast {
+        createFlyway(flywayAllLocations).clean()
+        logger.lifecycle('Flyway clean completed.')
+    }
+}
+
+tasks.register('flywayInfo') {
+    group = 'flyway'
+    description = 'Print Flyway migration status for migration and seed locations.'
+
+    doLast {
+        createFlyway(flywayAllLocations).info().all().each { migration ->
+            logger.lifecycle("${migration.version ?: '-'} | ${migration.description} | ${migration.state}")
+        }
+    }
+}
+
+tasks.register('flywayValidate') {
+    group = 'flyway'
+    description = 'Validate migration and seed SQL checksums.'
+
+    doLast {
+        createFlyway(flywayAllLocations).validate()
+        logger.lifecycle('Flyway validate completed.')
+    }
+}
+
+tasks.register('flywayRepair') {
+    group = 'flyway'
+    description = 'Repair Flyway schema history for migration and seed locations.'
+
+    doLast {
+        createFlyway(flywayAllLocations).repair()
+        logger.lifecycle('Flyway repair completed.')
+    }
 }
