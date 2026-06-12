@@ -1,0 +1,34 @@
+.state {
+  display: grid;
+  min-height: 180px;
+  place-items: center;
+  gap: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 32px;
+  text-align: center;
+  background: #ffffff;
+}
+
+.state strong {
+  color: var(--color-text);
+  font-size: 16px;
+}
+
+.state p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.empty {
+  border-style: dashed;
+}
+
+.error {
+  border-color: #fecdca;
+}
+
+.loading {
+  color: var(--color-primary);
+}

@@ -48,6 +48,7 @@ Product의 핵심 설계기반은 다음 세 가지다.
 - 리포트 상세 조회
 - 신용점수 숫자 및 그래프 표현
 - 신용등급, 발급기관, 발급일자 표현
+- 추가 신용지표로 총 대출 잔액, 카드 한도 사용률, 최근 1년 연체 건수를 표현
 - 주민등록번호 등 민감정보 마스킹
 - 상세 조회 시 조회 이력 기록
 - 마이페이지 조회 이력 목록 최신순 조회
@@ -132,6 +133,7 @@ frontend
 - `ReportHistoryTable`
 - `CreditGradeBadge`
 - `CreditScoreGraph`
+- `CreditMetricPanel`
 - `ReportDetailSummary`
 - `MaskedPersonalInfo`
 
@@ -345,6 +347,9 @@ frontend/backend
 - `CreditScore`
 - `Issuer`
 - `IssuedDate`
+- `TotalDebtAmount`
+- `CreditCardLimitUsageRate`
+- `RecentDelinquencyCount`
 - `PersonalIdentifier`
 - `MaskedPersonalIdentifier`
 - `ReportViewHistory`
@@ -356,6 +361,9 @@ frontend/backend
 - 비밀번호는 8자 이상이며 영문, 숫자, 특수문자를 포함해야 한다.
 - 신용등급은 1등급부터 10등급까지만 허용한다.
 - 신용점수는 정의된 최소/최대 범위 안에 있어야 한다.
+- 총 대출 잔액은 0원 이상이어야 한다.
+- 카드 한도 사용률은 0%부터 100% 사이여야 한다.
+- 최근 1년 연체 건수는 0건 이상이어야 한다.
 - 주민등록번호 등 민감정보는 외부 응답에서 반드시 마스킹되어야 한다.
 - 사용자는 본인의 조회 이력만 조회할 수 있다.
 - 상세 조회 시 조회 이력은 중복 제거 없이 항상 새로 기록한다.
@@ -446,6 +454,9 @@ Port 구현체는 `adapter-outbound`에 둔다.
 - `title`
 - `credit_grade`
 - `credit_score`
+- `total_debt_amount`
+- `credit_card_limit_usage_rate`
+- `recent_delinquency_count`
 - `issuer_name`
 - `issued_at`
 - `personal_identifier`
@@ -750,6 +761,9 @@ URL Query Parameter 예시:
 - 신용등급
 - 발급기관
 - 발급일자
+- 총 대출 잔액
+- 카드 한도 사용률
+- 최근 1년 연체 건수
 - 마스킹된 민감정보
 - 목록으로 돌아가기 버튼
 
@@ -857,7 +871,7 @@ URL Query Parameter 예시:
 3. 검색어, 신용등급, 발급일 기간, 정렬 조건을 변경한다.
 4. 새로고침 후 조건이 유지되는지 확인한다.
 5. 리포트 상세 페이지로 이동한다.
-6. 신용점수 그래프, 신용등급, 발급기관, 발급일, 마스킹된 민감정보를 확인한다.
+6. 신용점수 그래프, 신용등급, 발급기관, 발급일, 총 대출 잔액, 카드 한도 사용률, 최근 1년 연체 건수, 마스킹된 민감정보를 확인한다.
 7. 마이페이지 조회이력으로 이동한다.
 8. 방금 조회한 리포트가 최신순으로 기록되었는지 확인한다.
 9. 같은 리포트를 다시 조회한 뒤 조회이력이 중복 제거 없이 추가되는지 확인한다.

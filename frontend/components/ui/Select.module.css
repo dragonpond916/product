@@ -1,0 +1,26 @@
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  color: #344054;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.select {
+  min-height: 40px;
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0 36px 0 12px;
+  color: var(--color-text);
+  background: #ffffff;
+  outline: none;
+}
+
+.select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(20, 108, 148, 0.14);
+}

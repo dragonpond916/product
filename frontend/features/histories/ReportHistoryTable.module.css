@@ -1,0 +1,13 @@
+.viewedAt {
+  color: #344054;
+  font-weight: 800;
+}
+
+.titleLink {
+  color: var(--color-primary);
+  font-weight: 800;
+}
+
+.titleLink:hover {
+  text-decoration: underline;
+}

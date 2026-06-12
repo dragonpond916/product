@@ -1,0 +1,19 @@
+.maskedInfo {
+  display: grid;
+  gap: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  background: #ffffff;
+}
+
+.maskedInfo span {
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.maskedInfo strong {
+  color: var(--color-text);
+  font-size: 18px;
+}

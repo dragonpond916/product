@@ -1,0 +1,18 @@
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0 14px;
+  color: var(--color-text);
+  background: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.backLink:hover {
+  border-color: var(--color-border-strong);
+  background: #f8fafc;
+}

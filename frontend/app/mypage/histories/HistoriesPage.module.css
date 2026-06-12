@@ -1,0 +1,14 @@
+.section {
+  display: grid;
+  gap: 14px;
+}
+
+.summary {
+  color: var(--color-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.summary strong {
+  color: var(--color-primary);
+}

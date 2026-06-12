@@ -1,0 +1,41 @@
+.pageContent {
+  display: grid;
+  gap: 18px;
+}
+
+.resultSection {
+  display: grid;
+  gap: 14px;
+}
+
+.resultToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.resultCount {
+  color: var(--color-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.resultCount strong {
+  color: var(--color-primary);
+}
+
+.sortControl {
+  width: 190px;
+}
+
+@media (max-width: 640px) {
+  .resultToolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .sortControl {
+    width: 100%;
+  }
+}

@@ -1,3 +1,6 @@
+import { redirect } from "next/navigation";
+import { routes } from "@/lib/routes/routes";
+
 export default function HomePage() {
-  return <main>Product</main>;
+  redirect(`${routes.reports}?page=1`);
 }

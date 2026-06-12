@@ -1,0 +1,14 @@
+.reportId {
+  color: #475467;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.titleLink {
+  color: var(--color-primary);
+  font-weight: 800;
+}
+
+.titleLink:hover {
+  text-decoration: underline;
+}

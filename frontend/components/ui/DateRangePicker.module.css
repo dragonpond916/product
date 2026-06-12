@@ -1,0 +1,32 @@
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  color: #344054;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.range {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) auto minmax(140px, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.separator {
+  color: var(--color-muted);
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .range {
+    grid-template-columns: 1fr;
+  }
+
+  .separator {
+    display: none;
+  }
+}
