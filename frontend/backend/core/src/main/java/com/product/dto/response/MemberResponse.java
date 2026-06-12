@@ -1,0 +1,11 @@
+package com.product.dto.response;
+
+import java.time.LocalDateTime;
+
+public record MemberResponse(
+    Long memberId,
+    String email,
+    String role,
+    LocalDateTime createdAt
+) {
+}
