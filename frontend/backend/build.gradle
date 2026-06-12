@@ -1,0 +1,61 @@
+plugins {
+    id 'java'
+    id 'java-library'
+    id 'org.springframework.boot' version '3.5.15' apply false
+}
+
+group = 'com.product'
+version = '0.0.1-SNAPSHOT'
+
+ext {
+    querydslVersion = '5.1.0'
+    springBootVersion = '3.5.15'
+    springdocVersion = '2.8.13'
+    jjwtVersion = '0.12.6'
+}
+
+allprojects {
+    group = rootProject.group
+    version = rootProject.version
+}
+
+subprojects {
+    apply plugin: 'java-library'
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(25)
+        }
+    }
+
+    dependencies {
+        implementation platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
+        testImplementation 'org.springframework.boot:spring-boot-starter-test'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.compilerArgs += ['-parameters']
+    }
+
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+    }
+}
+
+configure([
+    project(':display-api-app'),
+    project(':internal-api-app'),
+    project(':worker-app')
+]) {
+    apply plugin: 'org.springframework.boot'
+
+    bootJar {
+        enabled = true
+    }
+
+    jar {
+        enabled = false
+    }
+}

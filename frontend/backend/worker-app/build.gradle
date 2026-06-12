@@ -1,0 +1,9 @@
+dependencies {
+    implementation project(':core')
+    implementation project(':adapter-outbound:database-jpa')
+    implementation project(':adapter-inbound:scheduler')
+    implementation project(':adapter-inbound:messaging-kafka')
+    implementation project(':support:common')
+
+    implementation 'org.springframework.boot:spring-boot-starter'
+}

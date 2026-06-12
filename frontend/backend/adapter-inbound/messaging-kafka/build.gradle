@@ -1,0 +1,5 @@
+dependencies {
+    api project(':core')
+
+    implementation 'org.springframework.kafka:spring-kafka'
+}

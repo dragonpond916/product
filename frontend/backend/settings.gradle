@@ -1,0 +1,31 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'product-backend'
+
+include 'domain'
+include 'core'
+include 'display-api-app'
+include 'internal-api-app'
+include 'worker-app'
+include 'adapter-outbound:database-jpa'
+include 'adapter-outbound:client-http'
+include 'adapter-inbound:scheduler'
+include 'adapter-inbound:messaging-kafka'
+include 'support:common'
+include 'support:test-fixture'

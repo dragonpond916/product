@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: worker-app
+  main:
+    web-application-type: none
