@@ -45,7 +45,7 @@ public class InternalCreditReportController {
     @GetMapping("/{reportId}")
     public CreditReportDetailResponse getDetail(
         @AuthenticationPrincipal InternalUserPrincipal principal,
-        @PathVariable @NotBlank String reportId
+        @PathVariable @NotBlank(message = "리포트 ID는 필수입니다.") String reportId
     ) {
         Long memberId = AuthenticatedMembers.requireMemberId(principal);
         return internalCreditReportApiService.getDetail(memberId, reportId);

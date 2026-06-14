@@ -53,7 +53,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 response,
                 HttpStatus.UNAUTHORIZED,
                 "INVALID_ACCESS_TOKEN",
-                "access token is invalid"
+                "액세스 토큰이 유효하지 않습니다."
             );
             return;
         }

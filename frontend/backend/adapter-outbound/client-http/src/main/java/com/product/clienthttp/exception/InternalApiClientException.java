@@ -7,7 +7,7 @@ public class InternalApiClientException extends RuntimeException {
     private final String responseBody;
 
     public InternalApiClientException(int statusCode, String responseBody) {
-        super("internal api request failed. statusCode=" + statusCode);
+        super("내부 API 요청에 실패했습니다. statusCode=" + statusCode);
         this.statusCode = statusCode;
         this.responseBody = responseBody;
     }

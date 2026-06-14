@@ -36,16 +36,16 @@ public class Member {
         LocalDateTime updatedAt
     ) {
         this.id = id;
-        this.email = Objects.requireNonNull(email, "email must not be null");
-        this.passwordHash = Objects.requireNonNull(passwordHash, "passwordHash must not be null");
-        this.role = Objects.requireNonNull(role, "role must not be null");
-        this.createdAt = Objects.requireNonNull(createdAt, "createdAt must not be null");
-        this.updatedAt = Objects.requireNonNull(updatedAt, "updatedAt must not be null");
+        this.email = Objects.requireNonNull(email, "이메일은 필수입니다.");
+        this.passwordHash = Objects.requireNonNull(passwordHash, "비밀번호 해시는 필수입니다.");
+        this.role = Objects.requireNonNull(role, "회원 권한은 필수입니다.");
+        this.createdAt = Objects.requireNonNull(createdAt, "회원 생성일시는 필수입니다.");
+        this.updatedAt = Objects.requireNonNull(updatedAt, "회원 수정일시는 필수입니다.");
     }
 
     public void changePassword(PasswordHash newPasswordHash, LocalDateTime changedAt) {
-        passwordHash = Objects.requireNonNull(newPasswordHash, "newPasswordHash must not be null");
-        updatedAt = Objects.requireNonNull(changedAt, "changedAt must not be null");
+        passwordHash = Objects.requireNonNull(newPasswordHash, "새 비밀번호 해시는 필수입니다.");
+        updatedAt = Objects.requireNonNull(changedAt, "비밀번호 변경일시는 필수입니다.");
     }
 
     public boolean isSameMember(MemberId otherMemberId) {

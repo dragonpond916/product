@@ -49,7 +49,7 @@ public class InternalReportViewHistoryController {
     @GetMapping("/members/{memberId}/report-view-histories")
     public PageResponse<ReportViewHistoryResponse> searchByMemberId(
         @AuthenticationPrincipal InternalUserPrincipal principal,
-        @PathVariable @NotNull Long memberId,
+        @PathVariable @NotNull(message = "회원 ID는 필수입니다.") Long memberId,
         @Valid @ModelAttribute ReportViewHistorySearchRequest request
     ) {
         AuthenticatedMembers.requireSameMember(memberId, principal);

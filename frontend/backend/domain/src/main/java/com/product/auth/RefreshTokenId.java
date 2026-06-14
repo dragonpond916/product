@@ -4,7 +4,7 @@ public record RefreshTokenId(Long value) {
 
     public RefreshTokenId {
         if (value == null || value <= 0) {
-            throw new IllegalArgumentException("refresh token id must be positive");
+            throw new IllegalArgumentException("리프레시 토큰 ID는 양수여야 합니다.");
         }
     }
 }

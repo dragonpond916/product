@@ -63,7 +63,7 @@ public class InternalApiKeyAuthenticationFilter extends OncePerRequestFilter {
                 response,
                 HttpStatus.UNAUTHORIZED,
                 "INTERNAL_CHANNEL_AUTH_REQUIRED",
-                "internal channel authentication is required"
+                "내부 채널 인증 정보가 필요합니다."
             );
             return;
         }
@@ -74,7 +74,7 @@ public class InternalApiKeyAuthenticationFilter extends OncePerRequestFilter {
                 response,
                 HttpStatus.FORBIDDEN,
                 "INTERNAL_CHANNEL_FORBIDDEN",
-                "internal channel is forbidden"
+                "허용되지 않은 내부 채널입니다."
             );
             return;
         }
@@ -84,7 +84,7 @@ public class InternalApiKeyAuthenticationFilter extends OncePerRequestFilter {
                 response,
                 HttpStatus.UNAUTHORIZED,
                 "INVALID_INTERNAL_AUTH_KEY",
-                "internal channel auth key is invalid"
+                "내부 채널 인증 키가 유효하지 않습니다."
             );
             return;
         }

@@ -9,10 +9,10 @@ public record CreditCardLimitUsageRate(BigDecimal value) {
 
     public CreditCardLimitUsageRate {
         if (value == null) {
-            throw new IllegalArgumentException("credit card limit usage rate must not be null");
+            throw new IllegalArgumentException("카드 한도 사용률은 필수입니다.");
         }
         if (value.compareTo(MIN_RATE) < 0 || value.compareTo(MAX_RATE) > 0) {
-            throw new IllegalArgumentException("credit card limit usage rate must be between 0 and 100");
+            throw new IllegalArgumentException("카드 한도 사용률은 0 이상 100 이하이어야 합니다.");
         }
     }
 }

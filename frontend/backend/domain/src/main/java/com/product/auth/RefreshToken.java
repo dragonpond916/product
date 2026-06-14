@@ -40,24 +40,24 @@ public class RefreshToken {
         LocalDateTime revokedAt
     ) {
         this.id = id;
-        this.memberId = Objects.requireNonNull(memberId, "memberId must not be null");
-        this.tokenHash = Objects.requireNonNull(tokenHash, "tokenHash must not be null");
-        this.expiresAt = Objects.requireNonNull(expiresAt, "expiresAt must not be null");
-        this.createdAt = Objects.requireNonNull(createdAt, "createdAt must not be null");
+        this.memberId = Objects.requireNonNull(memberId, "회원 ID는 필수입니다.");
+        this.tokenHash = Objects.requireNonNull(tokenHash, "토큰 해시는 필수입니다.");
+        this.expiresAt = Objects.requireNonNull(expiresAt, "리프레시 토큰 만료일시는 필수입니다.");
+        this.createdAt = Objects.requireNonNull(createdAt, "리프레시 토큰 생성일시는 필수입니다.");
         this.lastUsedAt = lastUsedAt;
         this.revokedAt = revokedAt;
 
         if (!expiresAt.isAfter(createdAt)) {
-            throw new IllegalArgumentException("refresh token expiresAt must be after createdAt");
+            throw new IllegalArgumentException("리프레시 토큰 만료일시는 생성일시 이후여야 합니다.");
         }
     }
 
     public void use(LocalDateTime usedAt) {
         if (!isUsableAt(usedAt)) {
-            throw new IllegalStateException("refresh token is not usable");
+            throw new IllegalStateException("사용할 수 없는 리프레시 토큰입니다.");
         }
 
-        lastUsedAt = Objects.requireNonNull(usedAt, "usedAt must not be null");
+        lastUsedAt = Objects.requireNonNull(usedAt, "리프레시 토큰 사용일시는 필수입니다.");
     }
 
     public void revoke(LocalDateTime revokedAt) {
@@ -65,16 +65,16 @@ public class RefreshToken {
             return;
         }
 
-        this.revokedAt = Objects.requireNonNull(revokedAt, "revokedAt must not be null");
+        this.revokedAt = Objects.requireNonNull(revokedAt, "리프레시 토큰 폐기일시는 필수입니다.");
     }
 
     public boolean isUsableAt(LocalDateTime now) {
-        Objects.requireNonNull(now, "now must not be null");
+        Objects.requireNonNull(now, "현재 일시는 필수입니다.");
         return !isRevoked() && expiresAt.isAfter(now);
     }
 
     public boolean isExpired(LocalDateTime now) {
-        Objects.requireNonNull(now, "now must not be null");
+        Objects.requireNonNull(now, "현재 일시는 필수입니다.");
         return !expiresAt.isAfter(now);
     }
 

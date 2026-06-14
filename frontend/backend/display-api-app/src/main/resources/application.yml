@@ -6,6 +6,18 @@ internal-api:
   channel: PRODUCT_DISPLAY
   auth-key: 'Bearer 9f0a4d4d-65b8-48fb-a9b2-e0415a9b5f6d'
 
+jwt:
+  issuer: product-internal-api
+  secret: product-internal-api-demo-jwt-secret-key-2026-at-least-32-bytes
+
+refresh-token-cookie:
+  name: refreshToken
+  path: /api/auth
+  max-age: 14d
+  http-only: true
+  secure: false
+  same-site: Lax
+
 spring:
   application:
     name: display-api-app

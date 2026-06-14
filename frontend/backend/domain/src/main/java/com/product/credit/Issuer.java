@@ -6,7 +6,7 @@ public record Issuer(String name) {
 
     public Issuer {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("issuer name must not be blank");
+            throw new IllegalArgumentException("발급기관명은 비어 있을 수 없습니다.");
         }
 
         name = name.trim();

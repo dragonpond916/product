@@ -64,18 +64,18 @@ public class CreditReport {
         LocalDateTime createdAt,
         LocalDateTime updatedAt
     ) {
-        this.id = Objects.requireNonNull(id, "id must not be null");
-        this.title = Objects.requireNonNull(title, "title must not be null");
-        this.creditGrade = Objects.requireNonNull(creditGrade, "creditGrade must not be null");
-        this.creditScore = Objects.requireNonNull(creditScore, "creditScore must not be null");
-        this.totalDebtAmount = Objects.requireNonNull(totalDebtAmount, "totalDebtAmount must not be null");
-        this.creditCardLimitUsageRate = Objects.requireNonNull(creditCardLimitUsageRate, "creditCardLimitUsageRate must not be null");
-        this.recentDelinquencyCount = Objects.requireNonNull(recentDelinquencyCount, "recentDelinquencyCount must not be null");
-        this.issuer = Objects.requireNonNull(issuer, "issuer must not be null");
-        this.issuedDate = Objects.requireNonNull(issuedDate, "issuedDate must not be null");
-        this.personalIdentifier = Objects.requireNonNull(personalIdentifier, "personalIdentifier must not be null");
-        this.createdAt = Objects.requireNonNull(createdAt, "createdAt must not be null");
-        this.updatedAt = Objects.requireNonNull(updatedAt, "updatedAt must not be null");
+        this.id = Objects.requireNonNull(id, "리포트 ID는 필수입니다.");
+        this.title = Objects.requireNonNull(title, "리포트 제목은 필수입니다.");
+        this.creditGrade = Objects.requireNonNull(creditGrade, "신용등급은 필수입니다.");
+        this.creditScore = Objects.requireNonNull(creditScore, "신용점수는 필수입니다.");
+        this.totalDebtAmount = Objects.requireNonNull(totalDebtAmount, "총 부채 금액은 필수입니다.");
+        this.creditCardLimitUsageRate = Objects.requireNonNull(creditCardLimitUsageRate, "카드 한도 사용률은 필수입니다.");
+        this.recentDelinquencyCount = Objects.requireNonNull(recentDelinquencyCount, "최근 연체 건수는 필수입니다.");
+        this.issuer = Objects.requireNonNull(issuer, "발급기관은 필수입니다.");
+        this.issuedDate = Objects.requireNonNull(issuedDate, "발급일자는 필수입니다.");
+        this.personalIdentifier = Objects.requireNonNull(personalIdentifier, "개인 식별정보는 필수입니다.");
+        this.createdAt = Objects.requireNonNull(createdAt, "리포트 생성일시는 필수입니다.");
+        this.updatedAt = Objects.requireNonNull(updatedAt, "리포트 수정일시는 필수입니다.");
     }
 
     public boolean matchesKeyword(String keyword) {

@@ -32,9 +32,9 @@ public class ReportViewHistory {
         LocalDateTime viewedAt
     ) {
         this.id = id;
-        this.memberId = Objects.requireNonNull(memberId, "memberId must not be null");
-        this.reportId = Objects.requireNonNull(reportId, "reportId must not be null");
-        this.viewedAt = Objects.requireNonNull(viewedAt, "viewedAt must not be null");
+        this.memberId = Objects.requireNonNull(memberId, "회원 ID는 필수입니다.");
+        this.reportId = Objects.requireNonNull(reportId, "리포트 ID는 필수입니다.");
+        this.viewedAt = Objects.requireNonNull(viewedAt, "조회일시는 필수입니다.");
     }
 
     public boolean isOwnedBy(MemberId ownerId) {

@@ -9,7 +9,7 @@ public final class PasswordPolicy {
 
     public static void requireValid(String rawPassword) {
         if (!isValid(rawPassword)) {
-            throw new IllegalArgumentException("password must contain at least 8 characters with letters, digits and special characters");
+            throw new IllegalArgumentException("비밀번호는 8자 이상이며 영문, 숫자, 특수문자를 모두 포함해야 합니다.");
         }
     }
 

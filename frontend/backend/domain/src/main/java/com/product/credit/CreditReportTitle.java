@@ -6,7 +6,7 @@ public record CreditReportTitle(String value) {
 
     public CreditReportTitle {
         if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException("credit report title must not be blank");
+            throw new IllegalArgumentException("신용정보 리포트 제목은 비어 있을 수 없습니다.");
         }
 
         value = value.trim();

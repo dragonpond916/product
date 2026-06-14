@@ -1,6 +1,5 @@
 dependencies {
     implementation project(':core')
-    implementation project(':adapter-outbound:database-jpa')
     implementation project(':adapter-outbound:client-http')
     implementation project(':support:common')
 

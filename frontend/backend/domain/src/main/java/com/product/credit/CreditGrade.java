@@ -7,7 +7,7 @@ public record CreditGrade(int value) {
 
     public CreditGrade {
         if (value < BEST_GRADE || value > WORST_GRADE) {
-            throw new IllegalArgumentException("credit grade must be between 1 and 10");
+            throw new IllegalArgumentException("신용등급은 1등급 이상 10등급 이하이어야 합니다.");
         }
     }
 }

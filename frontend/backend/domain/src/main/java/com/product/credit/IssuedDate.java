@@ -6,7 +6,7 @@ public record IssuedDate(LocalDate value) {
 
     public IssuedDate {
         if (value == null) {
-            throw new IllegalArgumentException("issued date must not be null");
+            throw new IllegalArgumentException("발급일자는 필수입니다.");
         }
     }
 

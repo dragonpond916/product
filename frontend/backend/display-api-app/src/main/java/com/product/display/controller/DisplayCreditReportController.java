@@ -41,7 +41,7 @@ public class DisplayCreditReportController {
     @GetMapping("/{reportId}")
     public CreditReportDetailResponse getDetail(
         @RequestHeader(name = HttpHeaders.AUTHORIZATION, required = false) String authorizationHeader,
-        @PathVariable @NotBlank String reportId
+        @PathVariable @NotBlank(message = "리포트 ID는 필수입니다.") String reportId
     ) {
         return displayCreditReportApiService.getDetail(authorizationHeader, reportId);
     }

@@ -12,12 +12,12 @@ public record Email(String value) {
 
     public Email {
         if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException("email must not be blank");
+            throw new IllegalArgumentException("이메일은 필수입니다.");
         }
 
         String normalized = value.trim().toLowerCase(Locale.ROOT);
         if (!EMAIL_PATTERN.matcher(normalized).matches()) {
-            throw new IllegalArgumentException("email format is invalid");
+            throw new IllegalArgumentException("이메일 형식이 올바르지 않습니다.");
         }
 
         value = normalized;

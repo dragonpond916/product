@@ -7,7 +7,7 @@ public record CreditScore(int value) {
 
     public CreditScore {
         if (value < MIN_SCORE || value > MAX_SCORE) {
-            throw new IllegalArgumentException("credit score must be between 0 and 1000");
+            throw new IllegalArgumentException("신용점수는 0점 이상 1000점 이하이어야 합니다.");
         }
     }
 }

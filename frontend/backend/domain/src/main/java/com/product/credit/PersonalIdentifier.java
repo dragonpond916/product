@@ -4,7 +4,7 @@ public record PersonalIdentifier(String value) {
 
     public PersonalIdentifier {
         if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException("personal identifier must not be blank");
+            throw new IllegalArgumentException("개인 식별정보는 비어 있을 수 없습니다.");
         }
 
         value = value.trim();
