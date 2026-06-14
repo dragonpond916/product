@@ -1,6 +1,6 @@
 package com.product.mapper;
 
-import com.product.dto.response.MemberResponse;
+import com.product.result.MemberResult;
 import com.product.member.Member;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -13,5 +13,5 @@ public interface MemberMapper {
     @Mapping(target = "email", expression = "java(member.email().value())")
     @Mapping(target = "role", expression = "java(member.role().name())")
     @Mapping(target = "createdAt", expression = "java(member.createdAt())")
-    MemberResponse toResponse(Member member);
+    MemberResult toResult(Member member);
 }

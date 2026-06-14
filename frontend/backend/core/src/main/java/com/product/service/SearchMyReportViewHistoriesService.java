@@ -1,13 +1,13 @@
 package com.product.service;
 
-import com.product.dto.request.ReportViewHistorySearchRequest;
-import com.product.dto.response.PageResponse;
-import com.product.dto.response.ReportViewHistoryResponse;
+import com.product.query.ReportViewHistorySearchQuery;
+import com.product.result.PageResult;
+import com.product.result.ReportViewHistoryResult;
 import com.product.exception.CoreException;
 import com.product.mapper.ReportViewHistoryMapper;
 import com.product.member.MemberId;
 import com.product.port.MemberRepositoryPort;
-import com.product.port.PageResult;
+import com.product.port.PortPageResult;
 import com.product.port.ReportViewHistoryRepositoryPort;
 import com.product.port.ReportViewHistoryRow;
 import com.product.type.CoreErrorType;
@@ -36,23 +36,23 @@ public class SearchMyReportViewHistoriesService implements SearchMyReportViewHis
     }
 
     @Override
-    public PageResponse<ReportViewHistoryResponse> searchMyHistories(ReportViewHistorySearchRequest request) {
+    public PageResult<ReportViewHistoryResult> searchMyHistories(ReportViewHistorySearchQuery request) {
         MemberId memberId = new MemberId(request.memberId());
         memberRepositoryPort.findById(memberId)
             .orElseThrow(() -> new CoreException(CoreErrorType.MEMBER_NOT_FOUND));
 
-        PageResult<ReportViewHistoryRow> result = reportViewHistoryRepositoryPort.searchByMemberId(
+        PortPageResult<ReportViewHistoryRow> result = reportViewHistoryRepositoryPort.searchByMemberId(
             memberId,
             normalizePage(request.page()),
             normalizeSize(request.size())
         );
-        List<ReportViewHistoryResponse> content = new ArrayList<>();
+        List<ReportViewHistoryResult> content = new ArrayList<>();
 
         for (ReportViewHistoryRow row : result.content()) {
-            content.add(reportViewHistoryMapper.toResponse(row));
+            content.add(reportViewHistoryMapper.toResult(row));
         }
 
-        return new PageResponse<>(
+        return new PageResult<>(
             content,
             result.page(),
             result.size(),

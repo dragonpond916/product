@@ -16,11 +16,11 @@ import com.product.credit.Issuer;
 import com.product.credit.PersonalIdentifier;
 import com.product.credit.RecentDelinquencyCount;
 import com.product.credit.TotalDebtAmount;
-import com.product.dto.request.CreditReportDetailRequest;
-import com.product.dto.request.CreditReportSearchRequest;
-import com.product.dto.response.CreditReportDetailResponse;
-import com.product.dto.response.CreditReportSummaryResponse;
-import com.product.dto.response.PageResponse;
+import com.product.query.CreditReportDetailQuery;
+import com.product.query.CreditReportSearchQuery;
+import com.product.result.CreditReportDetailResult;
+import com.product.result.CreditReportSummaryResult;
+import com.product.result.PageResult;
 import com.product.history.ReportViewHistory;
 import com.product.mapper.CreditReportMapper;
 import com.product.member.Email;
@@ -31,7 +31,7 @@ import com.product.member.PasswordHash;
 import com.product.port.CreditReportRepositoryPort;
 import com.product.port.CreditReportSearchCondition;
 import com.product.port.MemberRepositoryPort;
-import com.product.port.PageResult;
+import com.product.port.PortPageResult;
 import com.product.port.ReportViewHistoryRepositoryPort;
 import com.product.type.ReportSortType;
 import java.math.BigDecimal;
@@ -69,7 +69,7 @@ class CreditReportServiceTest {
     private final CreditReportMapper creditReportMapper = Mappers.getMapper(CreditReportMapper.class);
 
     @Test
-    void searchReturnsReportSummaryResponseDtoPage() {
+    void searchReturnsReportSummaryResultPage() {
         SearchCreditReportsService service = new SearchCreditReportsService(
             creditReportRepositoryPort,
             creditReportMapper
@@ -79,11 +79,11 @@ class CreditReportServiceTest {
             ArgumentCaptor.forClass(CreditReportSearchCondition.class);
 
         when(creditReportRepositoryPort.search(any(CreditReportSearchCondition.class))).thenReturn(
-            new PageResult<>(List.of(report), 1, 10, 1)
+            new PortPageResult<>(List.of(report), 1, 10, 1)
         );
 
-        PageResponse<CreditReportSummaryResponse> response = service.search(
-            new CreditReportSearchRequest(
+        PageResult<CreditReportSummaryResult> response = service.search(
+            new CreditReportSearchQuery(
                 "product",
                 3,
                 LocalDate.of(2026, 1, 1),
@@ -102,7 +102,7 @@ class CreditReportServiceTest {
     }
 
     @Test
-    void getDetailReturnsMaskedDetailResponseAndRecordsHistory() {
+    void getDetailReturnsMaskedDetailResultAndRecordsHistory() {
         LocalDateTime now = LocalDateTime.ofInstant(FIXED_CLOCK.instant(), FIXED_CLOCK.getZone());
         Member member = Member.restore(
             new MemberId(1L),
@@ -124,8 +124,8 @@ class CreditReportServiceTest {
         when(memberRepositoryPort.findById(new MemberId(1L))).thenReturn(Optional.of(member));
         when(creditReportRepositoryPort.findById(new CreditReportId("CR-00001"))).thenReturn(Optional.of(report));
 
-        CreditReportDetailResponse response = service.getDetail(
-            new CreditReportDetailRequest(1L, "CR-00001")
+        CreditReportDetailResult response = service.getDetail(
+            new CreditReportDetailQuery(1L, "CR-00001")
         );
 
         assertThat(response.reportId()).isEqualTo("CR-00001");

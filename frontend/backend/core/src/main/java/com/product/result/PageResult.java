@@ -1,8 +1,8 @@
-package com.product.dto.response;
+package com.product.result;
 
 import java.util.List;
 
-public record PageResponse<T>(
+public record PageResult<T>(
     List<T> content,
     int page,
     int size,
@@ -10,7 +10,7 @@ public record PageResponse<T>(
     int totalPages,
     boolean hasNext
 ) {
-    public PageResponse {
+    public PageResult {
         content = List.copyOf(content);
     }
 }

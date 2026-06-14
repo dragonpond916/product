@@ -1,4 +1,4 @@
-package com.product.dto.response;
+package com.product.internalapi.dto.response;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

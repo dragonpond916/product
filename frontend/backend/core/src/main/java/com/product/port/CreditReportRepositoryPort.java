@@ -6,7 +6,7 @@ import java.util.Optional;
 
 public interface CreditReportRepositoryPort {
 
-    PageResult<CreditReport> search(CreditReportSearchCondition condition);
+    PortPageResult<CreditReport> search(CreditReportSearchCondition condition);
 
     Optional<CreditReport> findById(CreditReportId reportId);
 }

@@ -1,9 +1,9 @@
 package com.product.service;
 
-import com.product.dto.request.CreditReportDetailRequest;
-import com.product.dto.response.CreditReportDetailResponse;
+import com.product.query.CreditReportDetailQuery;
+import com.product.result.CreditReportDetailResult;
 
 public interface GetCreditReportDetailUseCase {
 
-    CreditReportDetailResponse getDetail(CreditReportDetailRequest request);
+    CreditReportDetailResult getDetail(CreditReportDetailQuery request);
 }

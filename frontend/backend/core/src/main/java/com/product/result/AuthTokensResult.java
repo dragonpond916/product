@@ -1,8 +1,8 @@
-package com.product.dto.response;
+package com.product.result;
 
 import java.time.LocalDateTime;
 
-public record AuthTokensResponse(
+public record AuthTokensResult(
     String accessToken,
     LocalDateTime accessTokenExpiresAt,
     String refreshToken,

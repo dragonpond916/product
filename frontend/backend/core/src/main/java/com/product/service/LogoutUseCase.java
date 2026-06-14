@@ -1,9 +1,9 @@
 package com.product.service;
 
-import com.product.dto.request.LogoutRequest;
-import com.product.dto.response.LogoutResponse;
+import com.product.command.LogoutCommand;
+import com.product.result.LogoutResult;
 
 public interface LogoutUseCase {
 
-    LogoutResponse logout(LogoutRequest request);
+    LogoutResult logout(LogoutCommand request);
 }

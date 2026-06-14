@@ -1,10 +1,10 @@
 package com.product.service;
 
-import com.product.dto.request.ReportViewHistorySearchRequest;
-import com.product.dto.response.PageResponse;
-import com.product.dto.response.ReportViewHistoryResponse;
+import com.product.query.ReportViewHistorySearchQuery;
+import com.product.result.PageResult;
+import com.product.result.ReportViewHistoryResult;
 
 public interface SearchMyReportViewHistoriesUseCase {
 
-    PageResponse<ReportViewHistoryResponse> searchMyHistories(ReportViewHistorySearchRequest request);
+    PageResult<ReportViewHistoryResult> searchMyHistories(ReportViewHistorySearchQuery request);
 }

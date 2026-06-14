@@ -2,8 +2,8 @@ package com.product.service;
 
 import com.product.auth.RefreshToken;
 import com.product.auth.TokenHash;
-import com.product.dto.request.ReissueTokenRequest;
-import com.product.dto.response.AuthTokensResponse;
+import com.product.command.ReissueTokenCommand;
+import com.product.result.AuthTokensResult;
 import com.product.exception.CoreException;
 import com.product.member.Member;
 import com.product.port.MemberRepositoryPort;
@@ -37,7 +37,7 @@ public class ReissueTokenService implements ReissueTokenUseCase {
     }
 
     @Override
-    public AuthTokensResponse reissue(ReissueTokenRequest request) {
+    public AuthTokensResult reissue(ReissueTokenCommand request) {
         LocalDateTime now = LocalDateTime.now(clock);
         TokenHash tokenHash = refreshTokenHasherPort.hash(request.refreshToken());
         RefreshToken refreshToken = refreshTokenRepositoryPort.findByTokenHash(tokenHash)

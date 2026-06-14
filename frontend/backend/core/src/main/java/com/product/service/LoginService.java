@@ -1,7 +1,7 @@
 package com.product.service;
 
-import com.product.dto.request.LoginRequest;
-import com.product.dto.response.AuthTokensResponse;
+import com.product.command.LoginCommand;
+import com.product.result.AuthTokensResult;
 import com.product.exception.CoreException;
 import com.product.member.Email;
 import com.product.member.Member;
@@ -33,7 +33,7 @@ public class LoginService implements LoginUseCase {
     }
 
     @Override
-    public AuthTokensResponse login(LoginRequest request) {
+    public AuthTokensResult login(LoginCommand request) {
         Email email = new Email(request.email());
         Password password = new Password(request.password());
         Member member = memberRepositoryPort.findByEmail(email)

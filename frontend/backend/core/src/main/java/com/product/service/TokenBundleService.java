@@ -3,7 +3,7 @@ package com.product.service;
 import com.product.auth.AuthToken;
 import com.product.auth.RefreshToken;
 import com.product.auth.TokenHash;
-import com.product.dto.response.AuthTokensResponse;
+import com.product.result.AuthTokensResult;
 import com.product.exception.CoreException;
 import com.product.mapper.AuthMapper;
 import com.product.member.Member;
@@ -42,7 +42,7 @@ public class TokenBundleService {
         this.refreshTokenTtl = Objects.requireNonNull(refreshTokenTtl, "refreshTokenTtl must not be null");
     }
 
-    public AuthTokensResponse issue(Member member, LocalDateTime issuedAt) {
+    public AuthTokensResult issue(Member member, LocalDateTime issuedAt) {
         MemberId memberId = member.id();
         if (memberId == null) {
             throw new CoreException(CoreErrorType.MEMBER_ID_REQUIRED);
@@ -57,6 +57,6 @@ public class TokenBundleService {
             RefreshToken.issue(memberId, tokenHash, issuedAt, refreshTokenExpiresAt)
         );
 
-        return authMapper.toResponse(accessToken, refreshToken, refreshTokenExpiresAt);
+        return authMapper.toResult(accessToken, refreshToken, refreshTokenExpiresAt);
     }
 }

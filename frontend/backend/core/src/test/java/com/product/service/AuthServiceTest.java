@@ -8,8 +8,8 @@ import static org.mockito.Mockito.when;
 import com.product.auth.AuthToken;
 import com.product.auth.RefreshToken;
 import com.product.auth.TokenHash;
-import com.product.dto.request.LoginRequest;
-import com.product.dto.response.AuthTokensResponse;
+import com.product.command.LoginCommand;
+import com.product.result.AuthTokensResult;
 import com.product.mapper.AuthMapper;
 import com.product.member.Email;
 import com.product.member.Member;
@@ -64,7 +64,7 @@ class AuthServiceTest {
     private final AuthMapper authMapper = Mappers.getMapper(AuthMapper.class);
 
     @Test
-    void loginReturnsTokenResponseDtoAndStoresRefreshTokenHash() {
+    void loginReturnsTokenResultAndStoresRefreshTokenHash() {
         LocalDateTime now = LocalDateTime.ofInstant(FIXED_CLOCK.instant(), FIXED_CLOCK.getZone());
         Member member = Member.restore(
             new MemberId(1L),
@@ -97,8 +97,8 @@ class AuthServiceTest {
         when(refreshTokenGeneratorPort.generate()).thenReturn("refresh-token");
         when(refreshTokenHasherPort.hash("refresh-token")).thenReturn(new TokenHash("refresh-token-hash"));
 
-        AuthTokensResponse response = loginService.login(
-            new LoginRequest("user@product.test", "Password1!")
+        AuthTokensResult response = loginService.login(
+            new LoginCommand("user@product.test", "Password1!")
         );
 
         assertThat(response.accessToken()).isEqualTo("access-token");

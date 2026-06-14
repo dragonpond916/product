@@ -2,8 +2,8 @@ package com.product.service;
 
 import com.product.credit.CreditReport;
 import com.product.credit.CreditReportId;
-import com.product.dto.request.CreditReportDetailRequest;
-import com.product.dto.response.CreditReportDetailResponse;
+import com.product.query.CreditReportDetailQuery;
+import com.product.result.CreditReportDetailResult;
 import com.product.exception.CoreException;
 import com.product.history.ReportViewHistory;
 import com.product.mapper.CreditReportMapper;
@@ -39,7 +39,7 @@ public class GetCreditReportDetailService implements GetCreditReportDetailUseCas
     }
 
     @Override
-    public CreditReportDetailResponse getDetail(CreditReportDetailRequest request) {
+    public CreditReportDetailResult getDetail(CreditReportDetailQuery request) {
         MemberId memberId = new MemberId(request.memberId());
         memberRepositoryPort.findById(memberId)
             .orElseThrow(() -> new CoreException(CoreErrorType.MEMBER_NOT_FOUND));
@@ -51,6 +51,6 @@ public class GetCreditReportDetailService implements GetCreditReportDetailUseCas
             ReportViewHistory.record(memberId, report.id(), LocalDateTime.now(clock))
         );
 
-        return creditReportMapper.toDetailResponse(report);
+        return creditReportMapper.toDetailResult(report);
     }
 }

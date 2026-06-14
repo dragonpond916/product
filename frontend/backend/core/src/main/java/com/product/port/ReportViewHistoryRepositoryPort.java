@@ -7,5 +7,5 @@ public interface ReportViewHistoryRepositoryPort {
 
     ReportViewHistory save(ReportViewHistory history);
 
-    PageResult<ReportViewHistoryRow> searchByMemberId(MemberId memberId, int page, int size);
+    PortPageResult<ReportViewHistoryRow> searchByMemberId(MemberId memberId, int page, int size);
 }

@@ -1,10 +1,10 @@
 package com.product.service;
 
-import com.product.dto.request.CreditReportSearchRequest;
-import com.product.dto.response.CreditReportSummaryResponse;
-import com.product.dto.response.PageResponse;
+import com.product.query.CreditReportSearchQuery;
+import com.product.result.CreditReportSummaryResult;
+import com.product.result.PageResult;
 
 public interface SearchCreditReportsUseCase {
 
-    PageResponse<CreditReportSummaryResponse> search(CreditReportSearchRequest request);
+    PageResult<CreditReportSummaryResult> search(CreditReportSearchQuery request);
 }

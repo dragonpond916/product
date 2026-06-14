@@ -1,9 +1,9 @@
 package com.product.service;
 
-import com.product.dto.request.RecordReportViewHistoryRequest;
-import com.product.dto.response.ReportViewHistoryResponse;
+import com.product.command.RecordReportViewHistoryCommand;
+import com.product.result.ReportViewHistoryResult;
 
 public interface RecordReportViewHistoryUseCase {
 
-    ReportViewHistoryResponse record(RecordReportViewHistoryRequest request);
+    ReportViewHistoryResult record(RecordReportViewHistoryCommand request);
 }

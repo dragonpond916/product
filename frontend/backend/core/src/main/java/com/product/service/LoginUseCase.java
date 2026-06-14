@@ -1,9 +1,9 @@
 package com.product.service;
 
-import com.product.dto.request.LoginRequest;
-import com.product.dto.response.AuthTokensResponse;
+import com.product.command.LoginCommand;
+import com.product.result.AuthTokensResult;
 
 public interface LoginUseCase {
 
-    AuthTokensResponse login(LoginRequest request);
+    AuthTokensResult login(LoginCommand request);
 }

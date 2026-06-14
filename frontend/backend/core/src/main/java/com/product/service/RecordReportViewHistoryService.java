@@ -2,8 +2,8 @@ package com.product.service;
 
 import com.product.credit.CreditReport;
 import com.product.credit.CreditReportId;
-import com.product.dto.request.RecordReportViewHistoryRequest;
-import com.product.dto.response.ReportViewHistoryResponse;
+import com.product.command.RecordReportViewHistoryCommand;
+import com.product.result.ReportViewHistoryResult;
 import com.product.exception.CoreException;
 import com.product.history.ReportViewHistory;
 import com.product.mapper.ReportViewHistoryMapper;
@@ -40,7 +40,7 @@ public class RecordReportViewHistoryService implements RecordReportViewHistoryUs
     }
 
     @Override
-    public ReportViewHistoryResponse record(RecordReportViewHistoryRequest request) {
+    public ReportViewHistoryResult record(RecordReportViewHistoryCommand request) {
         MemberId memberId = new MemberId(request.memberId());
         memberRepositoryPort.findById(memberId)
             .orElseThrow(() -> new CoreException(CoreErrorType.MEMBER_NOT_FOUND));
@@ -52,7 +52,7 @@ public class RecordReportViewHistoryService implements RecordReportViewHistoryUs
             ReportViewHistory.record(memberId, report.id(), LocalDateTime.now(clock))
         );
 
-        return reportViewHistoryMapper.toResponse(toRow(savedHistory, report));
+        return reportViewHistoryMapper.toResult(toRow(savedHistory, report));
     }
 
     private ReportViewHistoryRow toRow(ReportViewHistory history, CreditReport report) {

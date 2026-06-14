@@ -2,8 +2,8 @@ package com.product.service;
 
 import com.product.auth.RefreshToken;
 import com.product.auth.TokenHash;
-import com.product.dto.request.LogoutRequest;
-import com.product.dto.response.LogoutResponse;
+import com.product.command.LogoutCommand;
+import com.product.result.LogoutResult;
 import com.product.exception.CoreException;
 import com.product.member.MemberId;
 import com.product.port.RefreshTokenHasherPort;
@@ -31,17 +31,17 @@ public class LogoutService implements LogoutUseCase {
     }
 
     @Override
-    public LogoutResponse logout(LogoutRequest request) {
+    public LogoutResult logout(LogoutCommand request) {
         MemberId memberId = new MemberId(request.memberId());
         TokenHash tokenHash = refreshTokenHasherPort.hash(request.refreshToken());
         Optional<RefreshToken> refreshToken = refreshTokenRepositoryPort.findByTokenHash(tokenHash);
 
         if (refreshToken.isEmpty()) {
-            return new LogoutResponse(true);
+            return new LogoutResult(true);
         }
 
         revokeRefreshToken(memberId, refreshToken.get());
-        return new LogoutResponse(true);
+        return new LogoutResult(true);
     }
 
     private void revokeRefreshToken(MemberId memberId, RefreshToken refreshToken) {

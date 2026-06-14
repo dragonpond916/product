@@ -1,6 +1,6 @@
 package com.product.mapper;
 
-import com.product.dto.response.ReportViewHistoryResponse;
+import com.product.result.ReportViewHistoryResult;
 import com.product.port.ReportViewHistoryRow;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -17,5 +17,5 @@ public interface ReportViewHistoryMapper {
     @Mapping(target = "issuerName", expression = "java(row.issuerName())")
     @Mapping(target = "issuedAt", expression = "java(row.issuedAt())")
     @Mapping(target = "viewedAt", expression = "java(row.viewedAt())")
-    ReportViewHistoryResponse toResponse(ReportViewHistoryRow row);
+    ReportViewHistoryResult toResult(ReportViewHistoryRow row);
 }

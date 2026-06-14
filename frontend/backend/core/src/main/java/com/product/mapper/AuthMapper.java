@@ -1,7 +1,7 @@
 package com.product.mapper;
 
 import com.product.auth.AuthToken;
-import com.product.dto.response.AuthTokensResponse;
+import com.product.result.AuthTokensResult;
 import java.time.LocalDateTime;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -14,7 +14,7 @@ public interface AuthMapper {
     @Mapping(target = "accessTokenExpiresAt", expression = "java(accessToken.expiresAt())")
     @Mapping(target = "refreshToken", source = "refreshToken")
     @Mapping(target = "refreshTokenExpiresAt", source = "refreshTokenExpiresAt")
-    AuthTokensResponse toResponse(
+    AuthTokensResult toResult(
         AuthToken accessToken,
         String refreshToken,
         LocalDateTime refreshTokenExpiresAt

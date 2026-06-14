@@ -1,7 +1,7 @@
 package com.product.service;
 
-import com.product.dto.request.SignUpRequest;
-import com.product.dto.response.MemberResponse;
+import com.product.command.SignUpCommand;
+import com.product.result.MemberResult;
 import com.product.exception.CoreException;
 import com.product.mapper.MemberMapper;
 import com.product.member.Email;
@@ -35,7 +35,7 @@ public class SignUpService implements SignUpUseCase {
     }
 
     @Override
-    public MemberResponse signUp(SignUpRequest request) {
+    public MemberResult signUp(SignUpCommand request) {
         Email email = new Email(request.email());
         Password password = new Password(request.password());
 
@@ -48,6 +48,6 @@ public class SignUpService implements SignUpUseCase {
         Member member = Member.register(email, passwordHash, now);
         Member savedMember = memberRepositoryPort.save(member);
 
-        return memberMapper.toResponse(savedMember);
+        return memberMapper.toResult(savedMember);
     }
 }

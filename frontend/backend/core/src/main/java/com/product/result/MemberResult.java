@@ -1,8 +1,8 @@
-package com.product.dto.response;
+package com.product.result;
 
 import java.time.LocalDateTime;
 
-public record MemberResponse(
+public record MemberResult(
     Long memberId,
     String email,
     String role,

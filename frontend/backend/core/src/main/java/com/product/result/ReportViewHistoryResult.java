@@ -1,9 +1,9 @@
-package com.product.dto.response;
+package com.product.result;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-public record ReportViewHistoryResponse(
+public record ReportViewHistoryResult(
     Long historyId,
     String reportId,
     String title,

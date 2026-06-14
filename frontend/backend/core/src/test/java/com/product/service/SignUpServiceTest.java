@@ -6,8 +6,8 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.product.dto.request.SignUpRequest;
-import com.product.dto.response.MemberResponse;
+import com.product.command.SignUpCommand;
+import com.product.result.MemberResult;
 import com.product.exception.CoreException;
 import com.product.mapper.MemberMapper;
 import com.product.member.Email;
@@ -46,7 +46,7 @@ class SignUpServiceTest {
     private final MemberMapper memberMapper = Mappers.getMapper(MemberMapper.class);
 
     @Test
-    void signUpReturnsMemberResponseDto() {
+    void signUpReturnsMemberResultDto() {
         SignUpService signUpService = new SignUpService(
             memberRepositoryPort,
             passwordEncoderPort,
@@ -64,8 +64,8 @@ class SignUpServiceTest {
             Member.restore(new MemberId(1L), email, passwordHash, MemberRole.USER, now, now)
         );
 
-        MemberResponse response = signUpService.signUp(
-            new SignUpRequest("USER@PRODUCT.TEST", "Password1!")
+        MemberResult response = signUpService.signUp(
+            new SignUpCommand("USER@PRODUCT.TEST", "Password1!")
         );
 
         assertThat(response.memberId()).isEqualTo(1L);
@@ -86,7 +86,7 @@ class SignUpServiceTest {
 
         when(memberRepositoryPort.existsByEmail(email)).thenReturn(true);
 
-        assertThatThrownBy(() -> signUpService.signUp(new SignUpRequest("user@product.test", "Password1!")))
+        assertThatThrownBy(() -> signUpService.signUp(new SignUpCommand("user@product.test", "Password1!")))
             .isInstanceOfSatisfying(CoreException.class, exception ->
                 assertThat(exception.errorType()).isEqualTo(CoreErrorType.DUPLICATED_EMAIL)
             );

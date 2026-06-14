@@ -1,8 +1,8 @@
-package com.product.dto.response;
+package com.product.result;
 
 import java.time.LocalDate;
 
-public record CreditReportSummaryResponse(
+public record CreditReportSummaryResult(
     String reportId,
     String title,
     int creditGrade,

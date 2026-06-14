@@ -2,13 +2,13 @@ package com.product.port;
 
 import java.util.List;
 
-public record PageResult<T>(
+public record PortPageResult<T>(
     List<T> content,
     int page,
     int size,
     long totalElements
 ) {
-    public PageResult {
+    public PortPageResult {
         content = List.copyOf(content);
     }
 

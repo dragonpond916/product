@@ -2,13 +2,13 @@ package com.product.service;
 
 import com.product.credit.CreditGrade;
 import com.product.credit.CreditReport;
-import com.product.dto.request.CreditReportSearchRequest;
-import com.product.dto.response.CreditReportSummaryResponse;
-import com.product.dto.response.PageResponse;
+import com.product.query.CreditReportSearchQuery;
+import com.product.result.CreditReportSummaryResult;
+import com.product.result.PageResult;
 import com.product.mapper.CreditReportMapper;
 import com.product.port.CreditReportRepositoryPort;
 import com.product.port.CreditReportSearchCondition;
-import com.product.port.PageResult;
+import com.product.port.PortPageResult;
 import com.product.type.ReportSortType;
 import java.util.ArrayList;
 import java.util.List;
@@ -32,16 +32,16 @@ public class SearchCreditReportsService implements SearchCreditReportsUseCase {
     }
 
     @Override
-    public PageResponse<CreditReportSummaryResponse> search(CreditReportSearchRequest request) {
+    public PageResult<CreditReportSummaryResult> search(CreditReportSearchQuery request) {
         CreditReportSearchCondition condition = toCondition(request);
-        PageResult<CreditReport> result = creditReportRepositoryPort.search(condition);
-        List<CreditReportSummaryResponse> content = new ArrayList<>();
+        PortPageResult<CreditReport> result = creditReportRepositoryPort.search(condition);
+        List<CreditReportSummaryResult> content = new ArrayList<>();
 
         for (CreditReport report : result.content()) {
-            content.add(creditReportMapper.toSummaryResponse(report));
+            content.add(creditReportMapper.toSummaryResult(report));
         }
 
-        return new PageResponse<>(
+        return new PageResult<>(
             content,
             result.page(),
             result.size(),
@@ -51,7 +51,7 @@ public class SearchCreditReportsService implements SearchCreditReportsUseCase {
         );
     }
 
-    private CreditReportSearchCondition toCondition(CreditReportSearchRequest request) {
+    private CreditReportSearchCondition toCondition(CreditReportSearchQuery request) {
         CreditGrade grade = request.grade() == null ? null : new CreditGrade(request.grade());
         ReportSortType sort = request.sort() == null ? ReportSortType.defaultSort() : request.sort();
 

@@ -1,9 +1,9 @@
 package com.product.service;
 
-import com.product.dto.request.ReissueTokenRequest;
-import com.product.dto.response.AuthTokensResponse;
+import com.product.command.ReissueTokenCommand;
+import com.product.result.AuthTokensResult;
 
 public interface ReissueTokenUseCase {
 
-    AuthTokensResponse reissue(ReissueTokenRequest request);
+    AuthTokensResult reissue(ReissueTokenCommand request);
 }
