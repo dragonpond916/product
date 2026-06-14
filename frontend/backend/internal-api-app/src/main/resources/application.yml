@@ -1,6 +1,21 @@
 server:
   port: 8081
 
+apikeyauth:
+  enable: true
+  channel:
+    PRODUCT_DISPLAY:
+      enabled: true
+      authKey: 'Bearer 9f0a4d4d-65b8-48fb-a9b2-e0415a9b5f6d'
+      paths:
+        - '/**'
+
+jwt:
+  issuer: product-internal-api
+  secret: product-internal-api-demo-jwt-secret-key-2026-at-least-32-bytes
+  access-token-ttl: 30m
+  refresh-token-ttl: 14d
+
 spring:
   application:
     name: internal-api-app

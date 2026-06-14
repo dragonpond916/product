@@ -17,7 +17,9 @@ import org.mapstruct.ReportingPolicy;
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR)
 public interface InternalReportViewHistoryApiMapper {
 
-    RecordReportViewHistoryCommand toCommand(RecordReportViewHistoryRequest request);
+    default RecordReportViewHistoryCommand toCommand(Long memberId, RecordReportViewHistoryRequest request) {
+        return new RecordReportViewHistoryCommand(memberId, request.reportId());
+    }
 
     @Mapping(target = "memberId", source = "memberId")
     @Mapping(target = "page", expression = "java(request.pageOrDefault())")

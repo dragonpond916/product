@@ -2,6 +2,7 @@ package com.product.internalapi.controller;
 
 import com.product.exception.CoreException;
 import com.product.internalapi.dto.response.ErrorResponse;
+import com.product.internalapi.security.InternalApiAuthException;
 import com.product.type.CoreErrorType;
 import jakarta.validation.ConstraintViolationException;
 import java.time.LocalDateTime;
@@ -13,6 +14,17 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
 public class InternalApiExceptionHandler {
+
+    @ExceptionHandler(InternalApiAuthException.class)
+    public ResponseEntity<ErrorResponse> handleAuthException(InternalApiAuthException exception) {
+        return ResponseEntity
+            .status(exception.status())
+            .body(new ErrorResponse(
+                exception.code(),
+                exception.getMessage(),
+                LocalDateTime.now()
+            ));
+    }
 
     @ExceptionHandler(CoreException.class)
     public ResponseEntity<ErrorResponse> handleCoreException(CoreException exception) {

@@ -8,6 +8,11 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-security'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
     implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:${springdocVersion}"
+    implementation "io.jsonwebtoken:jjwt-api:${jjwtVersion}"
     implementation "org.mapstruct:mapstruct:${mapstructVersion}"
+
+    runtimeOnly "io.jsonwebtoken:jjwt-impl:${jjwtVersion}"
+    runtimeOnly "io.jsonwebtoken:jjwt-jackson:${jjwtVersion}"
+
     annotationProcessor "org.mapstruct:mapstruct-processor:${mapstructVersion}"
 }

@@ -29,9 +29,9 @@ public class InternalReportViewHistoryApiService {
         this.mapper = Objects.requireNonNull(mapper, "mapper must not be null");
     }
 
-    public ReportViewHistoryResponse record(RecordReportViewHistoryRequest request) {
+    public ReportViewHistoryResponse record(Long memberId, RecordReportViewHistoryRequest request) {
         return mapper.toResponse(
-            recordReportViewHistoryUseCase.record(mapper.toCommand(request))
+            recordReportViewHistoryUseCase.record(mapper.toCommand(memberId, request))
         );
     }
 
