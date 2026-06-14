@@ -2,7 +2,10 @@ package com.product.database.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -15,6 +18,10 @@ public class CreditReportJpaEntity {
     @Id
     @Column(length = 30)
     private String id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "member_id", nullable = false)
+    private MemberJpaEntity member;
 
     @Column(nullable = false, length = 200)
     private String title;
@@ -54,6 +61,10 @@ public class CreditReportJpaEntity {
 
     public String id() {
         return id;
+    }
+
+    public MemberJpaEntity member() {
+        return member;
     }
 
     public String title() {

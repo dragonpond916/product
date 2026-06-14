@@ -45,7 +45,7 @@ public class RecordReportViewHistoryService implements RecordReportViewHistoryUs
         memberRepositoryPort.findById(memberId)
             .orElseThrow(() -> new CoreException(CoreErrorType.MEMBER_NOT_FOUND));
 
-        CreditReport report = creditReportRepositoryPort.findById(new CreditReportId(request.reportId()))
+        CreditReport report = creditReportRepositoryPort.findByIdAndMemberId(new CreditReportId(request.reportId()), memberId)
             .orElseThrow(() -> new CoreException(CoreErrorType.CREDIT_REPORT_NOT_FOUND));
 
         ReportViewHistory savedHistory = reportViewHistoryRepositoryPort.save(

@@ -74,7 +74,7 @@ public class ReportViewHistoryRepositoryAdapter implements ReportViewHistoryRepo
             )
             .from(history)
             .join(history.report, report)
-            .where(history.member.id.eq(memberId.value()))
+            .where(history.member.id.eq(memberId.value()), report.member.id.eq(memberId.value()))
             .orderBy(history.viewedAt.desc(), history.id.desc())
             .offset(offsetOf(page, size))
             .limit(size)
@@ -82,7 +82,8 @@ public class ReportViewHistoryRepositoryAdapter implements ReportViewHistoryRepo
         Long totalElements = queryFactory
             .select(history.id.count())
             .from(history)
-            .where(history.member.id.eq(memberId.value()))
+            .join(history.report, report)
+            .where(history.member.id.eq(memberId.value()), report.member.id.eq(memberId.value()))
             .fetchOne();
 
         return new PortPageResult<>(

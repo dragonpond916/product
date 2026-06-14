@@ -4,6 +4,7 @@ import com.product.type.ReportSortType;
 import java.time.LocalDate;
 
 public record CreditReportSearchQuery(
+    Long memberId,
     String keyword,
     Integer grade,
     LocalDate issuedFrom,

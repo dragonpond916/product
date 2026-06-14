@@ -1,5 +1,6 @@
 package com.product.credit;
 
+import com.product.member.MemberId;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Locale;
@@ -8,6 +9,7 @@ import java.util.Objects;
 public class CreditReport {
 
     private final CreditReportId id;
+    private final MemberId memberId;
     private final CreditReportTitle title;
     private final CreditGrade creditGrade;
     private final CreditScore creditScore;
@@ -22,6 +24,7 @@ public class CreditReport {
 
     public static CreditReport restore(
         CreditReportId id,
+        MemberId memberId,
         CreditReportTitle title,
         CreditGrade creditGrade,
         CreditScore creditScore,
@@ -36,6 +39,7 @@ public class CreditReport {
     ) {
         return new CreditReport(
             id,
+            memberId,
             title,
             creditGrade,
             creditScore,
@@ -52,6 +56,7 @@ public class CreditReport {
 
     private CreditReport(
         CreditReportId id,
+        MemberId memberId,
         CreditReportTitle title,
         CreditGrade creditGrade,
         CreditScore creditScore,
@@ -65,6 +70,7 @@ public class CreditReport {
         LocalDateTime updatedAt
     ) {
         this.id = Objects.requireNonNull(id, "리포트 ID는 필수입니다.");
+        this.memberId = Objects.requireNonNull(memberId, "회원 ID는 필수입니다.");
         this.title = Objects.requireNonNull(title, "리포트 제목은 필수입니다.");
         this.creditGrade = Objects.requireNonNull(creditGrade, "신용등급은 필수입니다.");
         this.creditScore = Objects.requireNonNull(creditScore, "신용점수는 필수입니다.");
@@ -105,6 +111,10 @@ public class CreditReport {
 
     public CreditReportId id() {
         return id;
+    }
+
+    public MemberId memberId() {
+        return memberId;
     }
 
     public CreditReportTitle title() {

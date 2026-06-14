@@ -38,8 +38,8 @@ public class InternalCreditReportController {
         @AuthenticationPrincipal InternalUserPrincipal principal,
         @Valid @ModelAttribute CreditReportSearchRequest request
     ) {
-        AuthenticatedMembers.requireMemberId(principal);
-        return internalCreditReportApiService.search(request);
+        Long memberId = AuthenticatedMembers.requireMemberId(principal);
+        return internalCreditReportApiService.search(memberId, request);
     }
 
     @GetMapping("/{reportId}")

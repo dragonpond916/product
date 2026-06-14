@@ -12,6 +12,7 @@ import com.product.credit.PersonalIdentifier;
 import com.product.credit.RecentDelinquencyCount;
 import com.product.credit.TotalDebtAmount;
 import com.product.database.entity.CreditReportJpaEntity;
+import com.product.member.MemberId;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -20,6 +21,7 @@ public class CreditReportJpaMapper {
     public CreditReport toDomain(CreditReportJpaEntity entity) {
         return CreditReport.restore(
             new CreditReportId(entity.id()),
+            new MemberId(entity.member().id()),
             new CreditReportTitle(entity.title()),
             new CreditGrade(entity.creditGrade()),
             new CreditScore(entity.creditScore()),

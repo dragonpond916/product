@@ -143,10 +143,12 @@ public class InternalUseCaseConfig {
 
     @Bean
     public SearchCreditReportsUseCase searchCreditReportsUseCase(
+        MemberRepositoryPort memberRepositoryPort,
         CreditReportRepositoryPort creditReportRepositoryPort,
         CreditReportMapper creditReportMapper
     ) {
         return new SearchCreditReportsService(
+            memberRepositoryPort,
             creditReportRepositoryPort,
             creditReportMapper
         );

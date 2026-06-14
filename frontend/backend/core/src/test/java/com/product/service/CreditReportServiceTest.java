@@ -71,6 +71,7 @@ class CreditReportServiceTest {
     @Test
     void searchReturnsReportSummaryResultPage() {
         SearchCreditReportsService service = new SearchCreditReportsService(
+            memberRepositoryPort,
             creditReportRepositoryPort,
             creditReportMapper
         );
@@ -78,12 +79,14 @@ class CreditReportServiceTest {
         ArgumentCaptor<CreditReportSearchCondition> conditionCaptor =
             ArgumentCaptor.forClass(CreditReportSearchCondition.class);
 
+        when(memberRepositoryPort.findById(new MemberId(1L))).thenReturn(Optional.of(createMember()));
         when(creditReportRepositoryPort.search(any(CreditReportSearchCondition.class))).thenReturn(
             new PortPageResult<>(List.of(report), 1, 10, 1)
         );
 
         PageResult<CreditReportSummaryResult> response = service.search(
             new CreditReportSearchQuery(
+                1L,
                 "product",
                 3,
                 LocalDate.of(2026, 1, 1),
@@ -104,14 +107,7 @@ class CreditReportServiceTest {
     @Test
     void getDetailReturnsMaskedDetailResultAndRecordsHistory() {
         LocalDateTime now = LocalDateTime.ofInstant(FIXED_CLOCK.instant(), FIXED_CLOCK.getZone());
-        Member member = Member.restore(
-            new MemberId(1L),
-            new Email("user@product.test"),
-            new PasswordHash("{bcrypt}hash"),
-            MemberRole.USER,
-            now,
-            now
-        );
+        Member member = createMember();
         CreditReport report = createReport();
         GetCreditReportDetailService service = new GetCreditReportDetailService(
             memberRepositoryPort,
@@ -122,7 +118,7 @@ class CreditReportServiceTest {
         );
 
         when(memberRepositoryPort.findById(new MemberId(1L))).thenReturn(Optional.of(member));
-        when(creditReportRepositoryPort.findById(new CreditReportId("CR-00001"))).thenReturn(Optional.of(report));
+        when(creditReportRepositoryPort.findByIdAndMemberId(new CreditReportId("CR-00001"), new MemberId(1L))).thenReturn(Optional.of(report));
 
         CreditReportDetailResult response = service.getDetail(
             new CreditReportDetailQuery(1L, "CR-00001")
@@ -138,6 +134,7 @@ class CreditReportServiceTest {
 
         return CreditReport.restore(
             new CreditReportId("CR-00001"),
+            new MemberId(1L),
             new CreditReportTitle("Product Credit Report"),
             new CreditGrade(3),
             new CreditScore(820),
@@ -147,6 +144,19 @@ class CreditReportServiceTest {
             new Issuer("Product Credit Agency"),
             new IssuedDate(LocalDate.of(2026, 6, 1)),
             new PersonalIdentifier("900101-1000001"),
+            now,
+            now
+        );
+    }
+
+    private Member createMember() {
+        LocalDateTime now = LocalDateTime.ofInstant(FIXED_CLOCK.instant(), FIXED_CLOCK.getZone());
+
+        return Member.restore(
+            new MemberId(1L),
+            new Email("user@product.test"),
+            new PasswordHash("{bcrypt}hash"),
+            MemberRole.USER,
             now,
             now
         );

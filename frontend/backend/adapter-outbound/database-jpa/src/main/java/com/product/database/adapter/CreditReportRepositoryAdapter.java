@@ -6,6 +6,7 @@ import com.product.database.entity.CreditReportJpaEntity;
 import com.product.database.entity.QCreditReportJpaEntity;
 import com.product.database.mapper.CreditReportJpaMapper;
 import com.product.database.repository.CreditReportJpaRepository;
+import com.product.member.MemberId;
 import com.product.port.CreditReportRepositoryPort;
 import com.product.port.CreditReportSearchCondition;
 import com.product.port.PortPageResult;
@@ -67,13 +68,14 @@ public class CreditReportRepositoryAdapter implements CreditReportRepositoryPort
 
     @Override
     @Transactional(readOnly = true)
-    public Optional<CreditReport> findById(CreditReportId reportId) {
-        return creditReportJpaRepository.findById(reportId.value())
+    public Optional<CreditReport> findByIdAndMemberId(CreditReportId reportId, MemberId memberId) {
+        return creditReportJpaRepository.findByIdAndMember_Id(reportId.value(), memberId.value())
             .map(creditReportJpaMapper::toDomain);
     }
 
     private BooleanBuilder buildSearchCondition(CreditReportSearchCondition condition) {
         BooleanBuilder builder = new BooleanBuilder();
+        builder.and(creditReport.member.id.eq(condition.memberId().value()));
 
         if (condition.keyword() != null && !condition.keyword().isBlank()) {
             String keyword = condition.keyword().trim().toLowerCase(Locale.ROOT);

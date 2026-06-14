@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.math.BigDecimal;
+import com.product.member.MemberId;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import org.junit.jupiter.api.Test;
@@ -48,6 +49,7 @@ class CreditReportTest {
 
         return CreditReport.restore(
             new CreditReportId("CR-00001"),
+            new MemberId(1L),
             new CreditReportTitle("Product Credit Report"),
             new CreditGrade(3),
             new CreditScore(820),

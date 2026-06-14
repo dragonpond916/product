@@ -29,9 +29,9 @@ public class InternalCreditReportApiService {
         this.mapper = Objects.requireNonNull(mapper, "mapper must not be null");
     }
 
-    public PageResponse<CreditReportSummaryResponse> search(CreditReportSearchRequest request) {
+    public PageResponse<CreditReportSummaryResponse> search(Long memberId, CreditReportSearchRequest request) {
         PageResult<CreditReportSummaryResult> result = searchCreditReportsUseCase.search(
-            mapper.toQuery(request)
+            mapper.toQuery(memberId, request)
         );
 
         return mapper.toSummaryPageResponse(result);

@@ -12,15 +12,23 @@ import com.product.result.PageResult;
 import java.util.ArrayList;
 import java.util.List;
 import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import org.mapstruct.ReportingPolicy;
 
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR)
 public interface InternalCreditReportApiMapper {
 
-    @Mapping(target = "page", expression = "java(request.pageOrDefault())")
-    @Mapping(target = "size", expression = "java(request.sizeOrDefault())")
-    CreditReportSearchQuery toQuery(CreditReportSearchRequest request);
+    default CreditReportSearchQuery toQuery(Long memberId, CreditReportSearchRequest request) {
+        return new CreditReportSearchQuery(
+            memberId,
+            request.keyword(),
+            request.grade(),
+            request.issuedFrom(),
+            request.issuedTo(),
+            request.sort(),
+            request.pageOrDefault(),
+            request.sizeOrDefault()
+        );
+    }
 
     default CreditReportDetailQuery toDetailQuery(Long memberId, String reportId) {
         return new CreditReportDetailQuery(memberId, reportId);
