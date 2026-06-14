@@ -1,10 +1,11 @@
 package com.product.credit;
 
+import com.product.exception.ExceptionType;
 import com.product.member.MemberId;
+import com.product.validation.CreditAssert;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Locale;
-import java.util.Objects;
 
 public class CreditReport {
 
@@ -69,19 +70,22 @@ public class CreditReport {
         LocalDateTime createdAt,
         LocalDateTime updatedAt
     ) {
-        this.id = Objects.requireNonNull(id, "리포트 ID는 필수입니다.");
-        this.memberId = Objects.requireNonNull(memberId, "회원 ID는 필수입니다.");
-        this.title = Objects.requireNonNull(title, "리포트 제목은 필수입니다.");
-        this.creditGrade = Objects.requireNonNull(creditGrade, "신용등급은 필수입니다.");
-        this.creditScore = Objects.requireNonNull(creditScore, "신용점수는 필수입니다.");
-        this.totalDebtAmount = Objects.requireNonNull(totalDebtAmount, "총 부채 금액은 필수입니다.");
-        this.creditCardLimitUsageRate = Objects.requireNonNull(creditCardLimitUsageRate, "카드 한도 사용률은 필수입니다.");
-        this.recentDelinquencyCount = Objects.requireNonNull(recentDelinquencyCount, "최근 연체 건수는 필수입니다.");
-        this.issuer = Objects.requireNonNull(issuer, "발급기관은 필수입니다.");
-        this.issuedDate = Objects.requireNonNull(issuedDate, "발급일자는 필수입니다.");
-        this.personalIdentifier = Objects.requireNonNull(personalIdentifier, "개인 식별정보는 필수입니다.");
-        this.createdAt = Objects.requireNonNull(createdAt, "리포트 생성일시는 필수입니다.");
-        this.updatedAt = Objects.requireNonNull(updatedAt, "리포트 수정일시는 필수입니다.");
+        this.id = CreditAssert.requireNotNull(id, ExceptionType.CREDIT_REPORT_ID_REQUIRED);
+        this.memberId = CreditAssert.requireNotNull(memberId, ExceptionType.CREDIT_REPORT_MEMBER_ID_REQUIRED);
+        this.title = CreditAssert.requireNotNull(title, ExceptionType.CREDIT_REPORT_TITLE_REQUIRED);
+        this.creditGrade = CreditAssert.requireNotNull(creditGrade, ExceptionType.CREDIT_GRADE_REQUIRED);
+        this.creditScore = CreditAssert.requireNotNull(creditScore, ExceptionType.CREDIT_SCORE_REQUIRED);
+        this.totalDebtAmount = CreditAssert.requireNotNull(totalDebtAmount, ExceptionType.TOTAL_DEBT_AMOUNT_REQUIRED);
+        this.creditCardLimitUsageRate = CreditAssert.requireNotNull(
+            creditCardLimitUsageRate,
+            ExceptionType.CREDIT_CARD_LIMIT_USAGE_RATE_REQUIRED
+        );
+        this.recentDelinquencyCount = CreditAssert.requireNotNull(recentDelinquencyCount, ExceptionType.RECENT_DELINQUENCY_COUNT_REQUIRED);
+        this.issuer = CreditAssert.requireNotNull(issuer, ExceptionType.ISSUER_REQUIRED);
+        this.issuedDate = CreditAssert.requireNotNull(issuedDate, ExceptionType.ISSUED_DATE_REQUIRED);
+        this.personalIdentifier = CreditAssert.requireNotNull(personalIdentifier, ExceptionType.PERSONAL_IDENTIFIER_REQUIRED);
+        this.createdAt = CreditAssert.requireNotNull(createdAt, ExceptionType.CREDIT_REPORT_CREATED_AT_REQUIRED);
+        this.updatedAt = CreditAssert.requireNotNull(updatedAt, ExceptionType.CREDIT_REPORT_UPDATED_AT_REQUIRED);
     }
 
     public boolean matchesKeyword(String keyword) {

@@ -1,15 +1,13 @@
 package com.product.credit;
 
+import com.product.exception.ExceptionType;
+import com.product.validation.CreditAssert;
 import java.util.Locale;
 
 public record Issuer(String name) {
 
     public Issuer {
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("발급기관명은 비어 있을 수 없습니다.");
-        }
-
-        name = name.trim();
+        name = CreditAssert.requireNotBlank(name, ExceptionType.ISSUER_REQUIRED).trim();
     }
 
     public boolean contains(String keyword) {

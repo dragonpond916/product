@@ -1,9 +1,10 @@
 package com.product.history;
 
 import com.product.credit.CreditReportId;
+import com.product.exception.ExceptionType;
 import com.product.member.MemberId;
+import com.product.validation.HistoryAssert;
 import java.time.LocalDateTime;
-import java.util.Objects;
 
 public class ReportViewHistory {
 
@@ -32,9 +33,9 @@ public class ReportViewHistory {
         LocalDateTime viewedAt
     ) {
         this.id = id;
-        this.memberId = Objects.requireNonNull(memberId, "회원 ID는 필수입니다.");
-        this.reportId = Objects.requireNonNull(reportId, "리포트 ID는 필수입니다.");
-        this.viewedAt = Objects.requireNonNull(viewedAt, "조회일시는 필수입니다.");
+        this.memberId = HistoryAssert.requireNotNull(memberId, ExceptionType.REPORT_VIEW_HISTORY_MEMBER_ID_REQUIRED);
+        this.reportId = HistoryAssert.requireNotNull(reportId, ExceptionType.REPORT_VIEW_HISTORY_REPORT_ID_REQUIRED);
+        this.viewedAt = HistoryAssert.requireNotNull(viewedAt, ExceptionType.REPORT_VIEW_HISTORY_VIEWED_AT_REQUIRED);
     }
 
     public boolean isOwnedBy(MemberId ownerId) {

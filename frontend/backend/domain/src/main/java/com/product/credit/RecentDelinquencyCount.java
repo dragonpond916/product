@@ -1,10 +1,11 @@
 package com.product.credit;
 
+import com.product.exception.ExceptionType;
+import com.product.validation.CreditAssert;
+
 public record RecentDelinquencyCount(int value) {
 
     public RecentDelinquencyCount {
-        if (value < 0) {
-            throw new IllegalArgumentException("최근 연체 건수는 0 이상이어야 합니다.");
-        }
+        value = (int) CreditAssert.requireNonNegative(value, ExceptionType.RECENT_DELINQUENCY_COUNT_NEGATIVE);
     }
 }

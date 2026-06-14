@@ -1,13 +1,13 @@
 package com.product.credit;
 
+import com.product.exception.ExceptionType;
+import com.product.validation.CreditAssert;
 import java.time.LocalDate;
 
 public record IssuedDate(LocalDate value) {
 
     public IssuedDate {
-        if (value == null) {
-            throw new IllegalArgumentException("발급일자는 필수입니다.");
-        }
+        value = CreditAssert.requireNotNull(value, ExceptionType.ISSUED_DATE_REQUIRED);
     }
 
     public boolean isBetween(LocalDate from, LocalDate to) {

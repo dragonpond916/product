@@ -1,5 +1,7 @@
 package com.product.credit;
 
+import com.product.exception.ExceptionType;
+import com.product.validation.CreditAssert;
 import java.math.BigDecimal;
 
 public record CreditCardLimitUsageRate(BigDecimal value) {
@@ -8,11 +10,12 @@ public record CreditCardLimitUsageRate(BigDecimal value) {
     private static final BigDecimal MAX_RATE = BigDecimal.valueOf(100);
 
     public CreditCardLimitUsageRate {
-        if (value == null) {
-            throw new IllegalArgumentException("카드 한도 사용률은 필수입니다.");
-        }
-        if (value.compareTo(MIN_RATE) < 0 || value.compareTo(MAX_RATE) > 0) {
-            throw new IllegalArgumentException("카드 한도 사용률은 0 이상 100 이하이어야 합니다.");
-        }
+        value = CreditAssert.requireRate(
+            value,
+            MIN_RATE,
+            MAX_RATE,
+            ExceptionType.CREDIT_CARD_LIMIT_USAGE_RATE_REQUIRED,
+            ExceptionType.CREDIT_CARD_LIMIT_USAGE_RATE_OUT_OF_RANGE
+        );
     }
 }

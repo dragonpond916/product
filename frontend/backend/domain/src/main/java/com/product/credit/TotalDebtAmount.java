@@ -1,10 +1,11 @@
 package com.product.credit;
 
+import com.product.exception.ExceptionType;
+import com.product.validation.CreditAssert;
+
 public record TotalDebtAmount(long value) {
 
     public TotalDebtAmount {
-        if (value < 0) {
-            throw new IllegalArgumentException("총 부채 금액은 0 이상이어야 합니다.");
-        }
+        value = CreditAssert.requireNonNegative(value, ExceptionType.TOTAL_DEBT_AMOUNT_NEGATIVE);
     }
 }

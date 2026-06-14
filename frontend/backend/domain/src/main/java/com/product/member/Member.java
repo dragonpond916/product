@@ -1,7 +1,8 @@
 package com.product.member;
 
+import com.product.exception.ExceptionType;
+import com.product.validation.MemberAssert;
 import java.time.LocalDateTime;
-import java.util.Objects;
 
 public class Member {
 
@@ -36,16 +37,16 @@ public class Member {
         LocalDateTime updatedAt
     ) {
         this.id = id;
-        this.email = Objects.requireNonNull(email, "이메일은 필수입니다.");
-        this.passwordHash = Objects.requireNonNull(passwordHash, "비밀번호 해시는 필수입니다.");
-        this.role = Objects.requireNonNull(role, "회원 권한은 필수입니다.");
-        this.createdAt = Objects.requireNonNull(createdAt, "회원 생성일시는 필수입니다.");
-        this.updatedAt = Objects.requireNonNull(updatedAt, "회원 수정일시는 필수입니다.");
+        this.email = MemberAssert.requireNotNull(email, ExceptionType.EMAIL_REQUIRED);
+        this.passwordHash = MemberAssert.requireNotNull(passwordHash, ExceptionType.PASSWORD_HASH_REQUIRED);
+        this.role = MemberAssert.requireNotNull(role, ExceptionType.MEMBER_ROLE_REQUIRED);
+        this.createdAt = MemberAssert.requireNotNull(createdAt, ExceptionType.MEMBER_CREATED_AT_REQUIRED);
+        this.updatedAt = MemberAssert.requireNotNull(updatedAt, ExceptionType.MEMBER_UPDATED_AT_REQUIRED);
     }
 
     public void changePassword(PasswordHash newPasswordHash, LocalDateTime changedAt) {
-        passwordHash = Objects.requireNonNull(newPasswordHash, "새 비밀번호 해시는 필수입니다.");
-        updatedAt = Objects.requireNonNull(changedAt, "비밀번호 변경일시는 필수입니다.");
+        passwordHash = MemberAssert.requireNotNull(newPasswordHash, ExceptionType.NEW_PASSWORD_HASH_REQUIRED);
+        updatedAt = MemberAssert.requireNotNull(changedAt, ExceptionType.PASSWORD_CHANGED_AT_REQUIRED);
     }
 
     public boolean isSameMember(MemberId otherMemberId) {

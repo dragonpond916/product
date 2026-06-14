@@ -1,10 +1,11 @@
 package com.product.history;
 
+import com.product.exception.ExceptionType;
+import com.product.validation.HistoryAssert;
+
 public record ReportViewHistoryId(Long value) {
 
     public ReportViewHistoryId {
-        if (value == null || value <= 0) {
-            throw new IllegalArgumentException("조회이력 ID는 양수여야 합니다.");
-        }
+        value = HistoryAssert.requirePositive(value, ExceptionType.REPORT_VIEW_HISTORY_ID_POSITIVE);
     }
 }

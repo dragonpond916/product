@@ -1,13 +1,14 @@
 package com.product.credit;
 
+import com.product.exception.ExceptionType;
+import com.product.validation.CreditAssert;
+
 public record CreditGrade(int value) {
 
     private static final int BEST_GRADE = 1;
     private static final int WORST_GRADE = 10;
 
     public CreditGrade {
-        if (value < BEST_GRADE || value > WORST_GRADE) {
-            throw new IllegalArgumentException("신용등급은 1등급 이상 10등급 이하이어야 합니다.");
-        }
+        value = CreditAssert.requireBetween(value, BEST_GRADE, WORST_GRADE, ExceptionType.CREDIT_GRADE_OUT_OF_RANGE);
     }
 }

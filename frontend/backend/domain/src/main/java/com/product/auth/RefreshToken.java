@@ -1,8 +1,9 @@
 package com.product.auth;
 
+import com.product.exception.ExceptionType;
 import com.product.member.MemberId;
+import com.product.validation.AuthAssert;
 import java.time.LocalDateTime;
-import java.util.Objects;
 
 public class RefreshToken {
 
@@ -40,24 +41,20 @@ public class RefreshToken {
         LocalDateTime revokedAt
     ) {
         this.id = id;
-        this.memberId = Objects.requireNonNull(memberId, "회원 ID는 필수입니다.");
-        this.tokenHash = Objects.requireNonNull(tokenHash, "토큰 해시는 필수입니다.");
-        this.expiresAt = Objects.requireNonNull(expiresAt, "리프레시 토큰 만료일시는 필수입니다.");
-        this.createdAt = Objects.requireNonNull(createdAt, "리프레시 토큰 생성일시는 필수입니다.");
+        this.memberId = AuthAssert.requireNotNull(memberId, ExceptionType.REFRESH_TOKEN_MEMBER_ID_REQUIRED);
+        this.tokenHash = AuthAssert.requireNotNull(tokenHash, ExceptionType.REFRESH_TOKEN_HASH_REQUIRED);
+        this.expiresAt = AuthAssert.requireNotNull(expiresAt, ExceptionType.REFRESH_TOKEN_EXPIRES_AT_REQUIRED);
+        this.createdAt = AuthAssert.requireNotNull(createdAt, ExceptionType.REFRESH_TOKEN_CREATED_AT_REQUIRED);
         this.lastUsedAt = lastUsedAt;
         this.revokedAt = revokedAt;
 
-        if (!expiresAt.isAfter(createdAt)) {
-            throw new IllegalArgumentException("리프레시 토큰 만료일시는 생성일시 이후여야 합니다.");
-        }
+        AuthAssert.requireAfter(expiresAt, createdAt, ExceptionType.REFRESH_TOKEN_EXPIRES_AFTER_CREATED_AT_REQUIRED);
     }
 
     public void use(LocalDateTime usedAt) {
-        if (!isUsableAt(usedAt)) {
-            throw new IllegalStateException("사용할 수 없는 리프레시 토큰입니다.");
-        }
+        AuthAssert.requireState(isUsableAt(usedAt), ExceptionType.REFRESH_TOKEN_UNUSABLE);
 
-        lastUsedAt = Objects.requireNonNull(usedAt, "리프레시 토큰 사용일시는 필수입니다.");
+        lastUsedAt = AuthAssert.requireNotNull(usedAt, ExceptionType.REFRESH_TOKEN_USED_AT_REQUIRED);
     }
 
     public void revoke(LocalDateTime revokedAt) {
@@ -65,16 +62,16 @@ public class RefreshToken {
             return;
         }
 
-        this.revokedAt = Objects.requireNonNull(revokedAt, "리프레시 토큰 폐기일시는 필수입니다.");
+        this.revokedAt = AuthAssert.requireNotNull(revokedAt, ExceptionType.REFRESH_TOKEN_REVOKED_AT_REQUIRED);
     }
 
     public boolean isUsableAt(LocalDateTime now) {
-        Objects.requireNonNull(now, "현재 일시는 필수입니다.");
+        AuthAssert.requireNotNull(now, ExceptionType.CURRENT_TIME_REQUIRED);
         return !isRevoked() && expiresAt.isAfter(now);
     }
 
     public boolean isExpired(LocalDateTime now) {
-        Objects.requireNonNull(now, "현재 일시는 필수입니다.");
+        AuthAssert.requireNotNull(now, ExceptionType.CURRENT_TIME_REQUIRED);
         return !expiresAt.isAfter(now);
     }
 
