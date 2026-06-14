@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/internal/auth")
+@RequestMapping("/auth")
 @SecurityRequirement(name = "internalChannelName")
 @SecurityRequirement(name = "internalChannelAuth")
 public class InternalAuthController {

@@ -548,10 +548,10 @@ GET /api/me/report-view-histories
 Internal API:
 
 ```text
-GET /internal/reports
-GET /internal/reports/{reportId}
-POST /internal/report-view-histories
-GET /internal/members/{memberId}/report-view-histories
+GET /reports
+GET /reports/{reportId}
+POST /report-view-histories
+GET /members/{memberId}/report-view-histories
 ```
 
 리포트 목록 조회 파라미터:
