@@ -12,6 +12,12 @@ public class InternalApiClientException extends RuntimeException {
         this.responseBody = responseBody;
     }
 
+    public InternalApiClientException(int statusCode, String responseBody, Throwable cause) {
+        super("내부 API 요청에 실패했습니다. statusCode=" + statusCode, cause);
+        this.statusCode = statusCode;
+        this.responseBody = responseBody;
+    }
+
     public int statusCode() {
         return statusCode;
     }

@@ -13,6 +13,7 @@ ext {
     springdocVersion = '2.8.13'
     jjwtVersion = '0.12.6'
     mapstructVersion = '1.6.3'
+    resilience4jVersion = '2.3.0'
 }
 
 allprojects {
