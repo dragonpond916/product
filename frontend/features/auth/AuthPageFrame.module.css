@@ -7,9 +7,3 @@
   padding: 28px;
   background: var(--color-page);
 }
-
-.brand {
-  color: var(--color-text);
-  font-size: 22px;
-  font-weight: 900;
-}
