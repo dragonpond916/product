@@ -40,6 +40,16 @@
   font-weight: 800;
 }
 
+.errorMessage {
+  margin: 0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: var(--color-danger);
+  background: #fff1f0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 @media (max-width: 480px) {
   .form {
     padding: 22px;
