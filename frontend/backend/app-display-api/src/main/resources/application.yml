@@ -20,4 +20,4 @@ refresh-token-cookie:
 
 spring:
   application:
-    name: display-api-app
+    name: app-display-api

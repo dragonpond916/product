@@ -1,5 +1,5 @@
 dependencies {
-    implementation project(':core')
+    implementation project(':usecase')
     implementation project(':adapter-outbound:database-jpa')
     implementation project(':adapter-inbound:scheduler')
     implementation project(':adapter-inbound:messaging-kafka')

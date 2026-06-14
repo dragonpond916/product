@@ -46,9 +46,9 @@ subprojects {
 }
 
 configure([
-    project(':display-api-app'),
-    project(':internal-api-app'),
-    project(':worker-app')
+    project(':app-display-api'),
+    project(':app-internal-api'),
+    project(':app-worker')
 ]) {
     apply plugin: 'org.springframework.boot'
 

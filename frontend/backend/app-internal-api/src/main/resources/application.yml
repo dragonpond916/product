@@ -18,7 +18,7 @@ jwt:
 
 spring:
   application:
-    name: internal-api-app
+    name: app-internal-api
   datasource:
     url: jdbc:h2:file:./build/h2/internal-api;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=1
     username: sa
