@@ -26,14 +26,14 @@ export type CreditReportSummary = {
   title: string;
   creditGrade: CreditGrade;
   creditScore: number;
-  totalDebtAmount: number;
-  creditCardLimitUsageRate: number;
-  recentDelinquencyCount: number;
   issuerName: string;
   issuedAt: string;
 };
 
 export type CreditReportDetail = CreditReportSummary & {
+  totalDebtAmount: number;
+  creditCardLimitUsageRate: number;
+  recentDelinquencyCount: number;
   maskedPersonalIdentifier: string;
   scoreDescription: string;
   riskComment: string;

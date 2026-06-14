@@ -42,7 +42,7 @@ export function ReportsView({ condition }: ReportsViewProps) {
           </div>
 
           {reportsQuery.isLoading ? (
-            <LoadingState description="Mock API 응답을 기다리는 중입니다." title="리포트 조회 중" />
+            <LoadingState description="신용정보 리포트를 불러오는 중입니다." title="리포트 조회 중" />
           ) : null}
 
           {reportsQuery.isError ? (

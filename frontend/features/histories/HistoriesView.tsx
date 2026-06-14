@@ -28,7 +28,7 @@ export function HistoriesView({ condition }: HistoriesViewProps) {
         </div>
 
         {historiesQuery.isLoading ? (
-          <LoadingState description="Mock API 응답을 기다리는 중입니다." title="조회 이력 조회 중" />
+          <LoadingState description="리포트 조회 이력을 불러오는 중입니다." title="조회 이력 조회 중" />
         ) : null}
 
         {historiesQuery.isError ? (

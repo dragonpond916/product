@@ -62,9 +62,12 @@ export function getCreditReportDetail(reportId: string): CreditReportDetail | nu
 
   return {
     ...report,
+    creditCardLimitUsageRate: createCreditCardLimitUsageRate(report.creditGrade, report.reportId),
     maskedPersonalIdentifier: "900101-1******",
+    recentDelinquencyCount: createRecentDelinquencyCount(report.creditGrade, report.reportId),
     riskComment: createRiskComment(report.creditGrade),
     scoreDescription: createScoreDescription(report.creditScore),
+    totalDebtAmount: createTotalDebtAmount(report.creditGrade, report.reportId),
   };
 }
 
@@ -129,22 +132,19 @@ function createMockCreditReports() {
   const reports: CreditReportSummary[] = [];
 
   for (let index = 1; index <= 60; index += 1) {
-    const grade = ((index - 1) % 10) + 1;
+    const grade = (((index - 1) % 10) + 1) as CreditGrade;
     const issuerName = issuerNames[(index - 1) % issuerNames.length];
     const title = `${reportTitles[(index - 1) % reportTitles.length]} ${String(index).padStart(2, "0")}`;
     const issuedAt = createIssuedAt(index);
-    const creditScore = createCreditScore(grade as CreditGrade, index);
+    const creditScore = createCreditScore(grade, index);
 
     reports.push({
-      creditGrade: grade as CreditGrade,
-      creditCardLimitUsageRate: createCreditCardLimitUsageRate(grade as CreditGrade, index),
+      creditGrade: grade,
       creditScore,
       issuedAt,
       issuerName,
-      recentDelinquencyCount: createRecentDelinquencyCount(grade as CreditGrade, index),
       reportId: `CR-${String(index).padStart(5, "0")}`,
       title,
-      totalDebtAmount: createTotalDebtAmount(grade as CreditGrade, index),
     });
   }
 
@@ -175,21 +175,25 @@ function createCreditScore(grade: CreditGrade, index: number) {
   return Math.max(baseScore - variation, 120);
 }
 
-function createTotalDebtAmount(grade: CreditGrade, index: number) {
+function createTotalDebtAmount(grade: CreditGrade, reportId: string) {
+  const index = getReportIndex(reportId);
   const baseAmount = grade * 4_800_000;
   const variation = (index % 9) * 1_350_000;
 
   return baseAmount + variation;
 }
 
-function createCreditCardLimitUsageRate(grade: CreditGrade, index: number) {
+function createCreditCardLimitUsageRate(grade: CreditGrade, reportId: string) {
+  const index = getReportIndex(reportId);
   const baseRate = 12 + grade * 6;
   const variation = (index * 5) % 18;
 
   return Math.min(baseRate + variation, 96);
 }
 
-function createRecentDelinquencyCount(grade: CreditGrade, index: number) {
+function createRecentDelinquencyCount(grade: CreditGrade, reportId: string) {
+  const index = getReportIndex(reportId);
+
   if (grade <= 3) {
     return index % 11 === 0 ? 1 : 0;
   }
@@ -244,6 +248,10 @@ function createRiskComment(grade: CreditGrade) {
   }
 
   return "주의 위험군";
+}
+
+function getReportIndex(reportId: string) {
+  return Number(reportId.replace("CR-", "")) || 1;
 }
 
 function waitForMockApi() {

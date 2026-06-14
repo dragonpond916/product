@@ -30,7 +30,7 @@ export function ReportDetailView({ reportId }: ReportDetailViewProps) {
     return (
       <AppShell>
         <PageHeader description={reportId} title="리포트 상세" />
-        <LoadingState description="Mock API 응답을 기다리는 중입니다." title="상세 조회 중" />
+        <LoadingState description="신용정보 상세를 불러오는 중입니다." title="상세 조회 중" />
       </AppShell>
     );
   }
