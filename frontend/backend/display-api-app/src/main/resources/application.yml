@@ -1,6 +1,11 @@
 server:
   port: 8080
 
+internal-api:
+  base-url: http://localhost:8081
+  channel: PRODUCT_DISPLAY
+  auth-key: 'Bearer 9f0a4d4d-65b8-48fb-a9b2-e0415a9b5f6d'
+
 spring:
   application:
     name: display-api-app
